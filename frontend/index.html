@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <title>Lontar Prasi — Cultural Vision</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">LP</span><span>LONTAR<span class="brand-light">/VISION</span></span></a>
+      <div class="top-meta"><span class="status-dot"></span><span id="apiStatus">Memeriksa API…</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Lontar Prasi Detection<br></h1>
+        <p class="hero-copy">Exploration of Lontar Prasi illustrations through YOLOv11-based object detection and their associated cultural information.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="panel upload-panel">
+          <div class="panel-heading"><div><span class="section-kicker">01 / INPUT</span><h2>Upload Image</h2></div><span class="step-icon">↗</span></div>
+          <label class="dropzone" id="dropzone" for="imageInput">
+            <input id="imageInput" type="file" accept="image/*">
+            <div class="upload-symbol">＋</div>
+            <strong id="uploadTitle">Choose Image</strong>
+            <span id="uploadHint">PNG, JPG atau WEBP · Maks. 15 MB</span>
+            <img id="preview" alt="Preview" hidden>
+          </label>
+          <div class="controls">
+            <label>Confidence threshold <output id="confValue">0.25</output><input id="confidence" type="range" min="0.10" max="0.90" step="0.05" value="0.25"></label>
+            <label>Inference measure<select id="imageSize"><option value="640">640 px</option><option value="800" selected>800 px</option><option value="1024">1024 px</option></select></label>
+          </div>
+          <button class="primary-button" id="detectButton" disabled><span>Run Detection</span><span>→</span></button>
+          <p class="micro-note">Images are processed by the model API</p>
+        </div>
+
+        <div class="panel result-panel">
+          <div class="panel-heading"><div><span class="section-kicker">02 / DETECTION</span><h2>Result</h2></div><span class="result-pill" id="resultPill">AWAITING INPUT</span></div>
+          <div class="result-image" id="resultImage"><div class="empty-state"><div class="scan-icon">⌗</div><strong>No detection results</strong><span>Visual results will appear here</span></div></div>
+          <div class="metrics">
+            <div><span>Object Detected</span><strong id="objectCount">—</strong></div>
+            <div><span>Unique Class</span><strong id="classCount">—</strong></div>
+            <div><span>Inference resolution</span><strong id="resolution">—</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="panel detections-panel">
+          <div class="panel-heading"><div><span class="section-kicker">03 / OBJECTS</span><h2>Identified object</h2></div><span class="count-badge" id="tableCount">0</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Class Name</th><th>Category</th><th>Confidence</th></tr></thead><tbody id="detectionRows"><tr><td colspan="3" class="table-empty">There are no objects to display.</td></tr></tbody></table></div>
+        </div>
+
+        <div class="panel info-panel">
+          <div class="panel-heading"><div><span class="section-kicker">04 / CULTURAL KNOWLEDGE</span><h2>Cultural information</h2></div><span class="info-symbol">✳</span></div>
+          <label class="select-label" for="attributeSelect">Select the detected class</label>
+          <select id="attributeSelect" class="attribute-select" disabled><option value="">Waiting for detection results</option></select>
+          <div id="metadataContent" class="metadata-content"><div class="metadata-empty"><span>✧</span><p>Select one of the detected objects to read information regarding its attributes, vehicle, weapon, or character.</p></div></div>
+        </div>
+      </section>
+      <section class="disclaimer"><span>NOTE:</span><p>Visual detection results do not automatically prove a cultural connection between two objects. Meaning, narrative context, and the relationships between characters require supporting references or validation from experts.</p></section>
+    </main>
+    <footer><span>LONTAR/VISION · RESEARCH PROTOTYPE</span><span>Balinese Cultural Heritage × AI</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
